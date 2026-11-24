@@ -186,6 +186,7 @@ export default async function Home() {
         ctaText={s.accreditation_cta_text ? String(s.accreditation_cta_text) : undefined}
         badgeCaption={s.accreditation_badge_caption ? String(s.accreditation_badge_caption) : undefined}
         trustPoints={accrTrustPoints.length > 0 ? accrTrustPoints : undefined}
+        showIao
       />
       <HomeEnquiryForm />
       <Footer />
