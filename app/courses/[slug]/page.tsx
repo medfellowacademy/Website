@@ -5653,7 +5653,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
                   <span className="text-2xl">💳</span>
                   <div>
                     <div className="font-semibold text-emerald-800 text-sm">Easy EMI Options Available</div>
-                    <div className="text-xs text-emerald-600">0% interest for 6–12 months · Bank loan partnerships</div>
+                    <div className="text-xs text-emerald-600">Pay in 2–3 EMIs · Bank loan partnerships</div>
                   </div>
                 </div>
 
@@ -5715,7 +5715,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
                         { q: 'Can I study while working full-time?', a: 'Yes — the online modules are self-paced with recorded sessions. Live classes are held on weekends so you can continue working without interruption.' },
                         { q: 'Is the certificate recognised internationally?', a: 'Our fellowship certificates are issued by partner hospitals and accredited institutions, accepted across India, the Gulf, and other regions.' },
                         { q: 'What happens if I need to pause the course?', a: 'We offer a pause facility for up to 3 months. Your access to recorded content remains active during the pause.' },
-                        { q: 'Are EMI options available?', a: 'Yes, we offer 0% interest EMI for up to 12 months through our banking partners. You can also opt for bank education loans covering up to 80% of the fee.' },
+                        { q: 'Are EMI options available?', a: 'Yes, you can pay the fee in 2–3 EMIs. You can also opt for bank education loans covering up to 80% of the fee.' },
                         { q: 'Do I get placement assistance?', a: 'All fellows get access to our placement cell, which includes job postings, resume workshops, and referrals to partner hospitals.' },
                       ]
                   ).map((item, i) => (
@@ -5784,7 +5784,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
 
                 {program.onlinePrice && (
                   <p className="text-center text-xs text-gray-400 mt-3">
-                    💳 EMI from ₹{Math.round(program.onlinePrice / 12).toLocaleString('en-IN')}/month
+                    💳 Pay in 2–3 EMIs from ₹{Math.round(program.onlinePrice / 3).toLocaleString('en-IN')} each
                   </p>
                 )}
               </div>
