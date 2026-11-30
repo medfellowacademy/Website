@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { CheckCircle, Phone, XCircle, Clock, ChevronDown, ChevronUp, Search, Download } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { CheckCircle, Phone, XCircle, Clock, ChevronDown, ChevronUp, Search, Download, FileText } from 'lucide-react';
+import ApplicationFormSheet, { type ApplicationFormData } from '@/components/ApplicationFormSheet';
 
 interface Application {
   id: string;
@@ -43,6 +45,19 @@ export default function ApplicationsPage() {
   const [search, setSearch] = useState('');
   const [filterStatus, setFilterStatus] = useState<string>('all');
   const [editNotes, setEditNotes] = useState<{ id: string; notes: string } | null>(null);
+  const [printItem, setPrintItem] = useState<Application | null>(null);
+
+  // Once the chosen application's form is on the page, open the print dialog
+  // (Save as PDF to download), then remove the form again.
+  useEffect(() => {
+    if (!printItem) return;
+    const prevTitle = document.title;
+    document.title = `Application - ${printItem.full_name}`;
+    const done = () => { document.title = prevTitle; setPrintItem(null); };
+    window.addEventListener('afterprint', done, { once: true });
+    const t = setTimeout(() => window.print(), 300);
+    return () => { clearTimeout(t); window.removeEventListener('afterprint', done); document.title = prevTitle; };
+  }, [printItem]);
 
   async function load() {
     setLoading(true);
@@ -293,9 +308,20 @@ export default function ApplicationsPage() {
                       )}
                     </div>
 
-                    {/* Date */}
-                    <div className="text-xs text-gray-400 shrink-0 text-right hidden sm:block">
-                      {new Date(item.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                    {/* Date + download */}
+                    <div className="shrink-0 flex flex-col items-end gap-2">
+                      <div className="text-xs text-gray-400 text-right hidden sm:block">
+                        {new Date(item.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      </div>
+                      <button
+                        onClick={() => setPrintItem(item)}
+                        disabled={printItem !== null}
+                        className="flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg font-semibold border border-[#15401E]/20 text-[#15401E] bg-white hover:bg-[#15401E] hover:text-white transition-all disabled:opacity-50"
+                        title="Download / print this application form (choose Save as PDF)"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        Download Form
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -304,8 +330,41 @@ export default function ApplicationsPage() {
           </div>
         )}
       </div>
+
+      {printItem && createPortal(
+        <div className="hidden print:block">
+          <ApplicationFormSheet
+            data={toFormData(printItem)}
+            documents={toDocuments(printItem.documents)}
+            submittedAt={new Date(printItem.created_at)}
+          />
+        </div>,
+        document.body,
+      )}
     </div>
   );
+}
+
+function toFormData(a: Application): ApplicationFormData {
+  return {
+    fullName: a.full_name ?? '', dob: a.dob ?? '', gender: a.gender ?? '', phone: a.phone ?? '', email: a.email ?? '',
+    qualification: a.qualification ?? '', regNumber: a.reg_number ?? '', stateCouncil: a.state_council ?? '', yearOfReg: a.year_of_reg ?? '',
+    practiceType: a.practice_type ?? '', experience: a.experience ?? '', hospitalName: a.hospital_name ?? '',
+    clinicName: a.clinic_name ?? '', city: a.city ?? '',
+    program: a.program_interest ?? '', modePreference: a.mode_preference ?? '', reason: a.reason ?? '',
+  };
+}
+
+/** Stored paths look like applications/{id}/{docKey}/{filename}; map them to the form's document slots. */
+function toDocuments(paths: string[] | null): Record<string, string | null> {
+  const out: Record<string, string | null> = {};
+  for (const p of paths ?? []) {
+    const parts = p.split('/');
+    if (parts.length >= 4 && parts[0] === 'applications') {
+      out[parts[2]] = (parts[parts.length - 1] ?? '').replace(/^\d{13}_/, '');
+    }
+  }
+  return out;
 }
 
 const DOC_KEY_LABELS: Record<string, string> = {
