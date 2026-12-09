@@ -87,6 +87,7 @@ export const PROGRAMS = [
   { value: 'renal-transplant', label: 'Fellowship in Renal Transplant' },
   { value: 'urology', label: 'Fellowship in Urology' },
   { value: 'endourology', label: 'Fellowship in Endourology' },
+  { value: 'andrology', label: 'Fellowship in Andrology' },
    { value: 'Urogynecology', label: 'Fellowship in Urogynecology' },
   // Other Specialties
   { value: 'pulmonary-medicine', label: 'Fellowship in Pulmonary Medicine' },
