@@ -40,6 +40,7 @@ export const PROGRAMS = [
   { value: 'cosmetology-aesthetic-medicine', label: 'Fellowship in Cosmetology & Aesthetic Medicine' },
   // Surgery
   { value: 'general-surgery', label: 'Fellowship in General Surgery' },
+  { value: 'gastrointestinal-surgery', label: 'Fellowship in Gastrointestinal Surgery' },
   { value: 'minimal-access-surgery', label: 'Fellowship in Minimal Access Surgery' },
    { value: 'Minimal Invasive-surgery', label: 'Fellowship in Minimal Invasive Surgery' },
   { value: 'arthroscopy-arthroplasty', label: 'Fellowship in Arthroscopy & Arthroplasty' },
