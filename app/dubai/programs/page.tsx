@@ -146,7 +146,7 @@ export default function DubaiProgramsHub() {
               style={{ background: 'rgba(255, 255, 255, 0.15)', backdropFilter: 'blur(10px)' }}
             >
               <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: '#52BE80' }}></div>
-              <span className="text-sm font-medium text-white">APRIL 2026 INTAKE · DUBAI PRIORITY LANE</span>
+              <span className="text-sm font-medium text-white">DECEMBER 2026 INTAKE · DUBAI PRIORITY LANE</span>
             </motion.div>
             
             <motion.h1
@@ -1024,7 +1024,7 @@ export default function DubaiProgramsHub() {
             </div>
 
             <div className="p-8 rounded-2xl text-white text-center" style={{ background: 'linear-gradient(135deg, #15401E 0%, #15401E 100%)' }}>
-              <p className="mb-4 font-medium">Ready for the April 2026 batch?</p>
+              <p className="mb-4 font-medium">Ready for the December 2026 batch?</p>
               <p className="text-sm mb-6">Receive a priority decision within 72 hours for Dubai based applicants</p>
               <Link href="/apply" className="inline-flex items-center gap-2 px-8 py-4 bg-white rounded-lg font-medium text-lg" style={{ color: '#15401E' }}>
                 Start Application

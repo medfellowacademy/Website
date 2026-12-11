@@ -1616,7 +1616,7 @@ export default function SaudiProgramDetail(props: ProgramPageProps) {
               style={{ background: 'rgba(255, 255, 255, 0.15)', backdropFilter: 'blur(10px)' }}
             >
               <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: '#52BE80' }}></div>
-              <span className="text-sm font-medium text-white">APRIL 2026 INTAKE · SAUDI ARABIA PRIORITY LANE</span>
+              <span className="text-sm font-medium text-white">DECEMBER 2026 INTAKE · SAUDI ARABIA PRIORITY LANE</span>
             </motion.div>
 
             <motion.h1
