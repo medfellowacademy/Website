@@ -32,6 +32,7 @@ const SLUG_CATEGORIES: Record<string, string> = {
   "fellowship-in-maxillofacial-oral-surgery": "Surgical Specialties",
   "fellowship-in-oral-implantology-laser-dentistry": "Surgical Specialties",
   "fellowship-in-urology": "Surgical Specialties",
+  "fellowship-in-endourology-laser-stone-surgery": "Surgical Specialties",
   "fellowship-in-neurosurgery": "Surgical Specialties",
   "fellowship-in-cardiothoracic-surgery": "Surgical Specialties",
   "fellowship-in-general-surgery-1-year": "Surgical Specialties",

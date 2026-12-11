@@ -998,6 +998,55 @@ const programsData: { [key: string]: any } = {
     ],
     applicationDeadline: "Rolling Admissions"
   },
+  "fellowship-in-endourology-laser-stone-surgery": {
+    name: "Fellowship in Endourology & Laser Stone Surgery",
+    icon: "🔬",
+    duration: "12 Months",
+    eligibility: "MS / MCh / DNB (Urology) or equivalent",
+    description: "Advanced academic training in endourological techniques, laser lithotripsy and minimally invasive stone management.",
+    overview: "The Fellowship in Endourology & Laser Stone Surgery is a comprehensive twelve-month, fully online academic course designed to provide urologists and surgeons with advanced theoretical knowledge and clinical decision-making skills in endourological and laser-based management of urinary stone disease. The curriculum spans instrumentation, laser technology, ureteroscopy, RIRS, PCNL, bladder and urethral endourology, endourology for BPH, and complication management — with a consistent emphasis on patient selection, technique, safety, and evidence-based practice aligned with current AUA and EAU guidelines. Participants who complete all academic requirements and the final examination are awarded the Fellowship in Endourology & Laser Stone Surgery (FELS) by MedFellow Academy LLP.",
+    highlights: [
+      "Comprehensive coverage across twelve modules — from endourology basics to recent advances",
+      "Full procedural breadth — URS, RIRS, PCNL (standard, mini, ultra-mini & micro) and BPH endourology",
+      "Dedicated laser technology module — Holmium:YAG, Thulium Fiber Laser, dusting & fragmentation",
+      "Instrumentation focus — scopes, guidewires, access sheaths, stents & retrieval devices",
+      "Safety & complications focus — emergency endourology and stent-related complications",
+      "Research & innovation — AI in stone disease, robotics, and a final case-based assessment"
+    ],
+    learningOutcomes: [
+      "Understand the principles of Endourology and minimally invasive urological procedures",
+      "Evaluate and manage patients with urinary stone disease using evidence-based approaches",
+      "Interpret radiological imaging and metabolic workup for stone disease",
+      "Understand the indications, techniques, and complications of URS, RIRS, and PCNL",
+      "Demonstrate comprehensive knowledge of Holmium:YAG and Thulium Fiber Laser technologies",
+      "Recognize and manage complications associated with endourological procedures",
+      "Apply current international guidelines in the management of urinary stone disease",
+      "Interpret clinical cases and formulate appropriate treatment plans",
+      "Develop research, academic presentation, and evidence-based clinical practice skills"
+    ],
+    curriculum: [
+      { module: "Module 1: Basics of Endourology", topics: ["History and evolution of Endourology", "Anatomy of the urinary tract", "Renal physiology relevant to Endourology", "Patient evaluation and selection", "Imaging in stone disease (X-ray, Ultrasound, CT KUB, IVU)", "Sterilization and OT setup"] },
+      { module: "Module 2: Urinary Stone Disease", topics: ["Epidemiology of urolithiasis", "Etiology and metabolic evaluation", "Stone composition and analysis", "Prevention of stone recurrence", "Medical management of urinary stones", "AUA & EAU guidelines"] },
+      { module: "Module 3: Endourological Instrumentation", topics: ["Rigid and flexible cystoscope", "Ureteroscope (Rigid & Flexible)", "Nephroscope and resectoscope", "Guidewires, ureteral access sheath and dilators", "Stone retrieval devices", "DJ stents and ureteric catheters", "Irrigation systems"] },
+      { module: "Module 4: Laser Technology in Urology", topics: ["Physics of Holmium:YAG Laser", "Thulium Fiber Laser (TFL)", "Laser settings and safety", "Dusting vs Fragmentation techniques", "Laser fibers", "Complication prevention", "OT laser safety protocols"] },
+      { module: "Module 5: Ureteroscopy (URS)", topics: ["Indications and contraindications", "Patient preparation", "Semirigid ureteroscopy", "Flexible ureteroscopy (RIRS)", "Stone fragmentation techniques", "Basket extraction", "DJ stenting", "Management of complications"] },
+      { module: "Module 6: Retrograde Intrarenal Surgery (RIRS)", topics: ["Patient selection", "Renal anatomy", "Flexible ureteroscopy techniques", "Access sheath placement", "Laser lithotripsy", "Stone dusting", "Post-operative management", "Case discussions"] },
+      { module: "Module 7: Percutaneous Nephrolithotomy (PCNL)", topics: ["Standard PCNL", "Mini-PCNL, Ultra-mini PCNL and Micro-PCNL", "Patient positioning", "Renal access techniques", "Tract dilation", "Stone clearance", "Nephrostomy placement", "Complication management"] },
+      { module: "Module 8: Bladder & Urethral Endourology", topics: ["Cystoscopy", "Bladder stone management", "Laser cystolithotripsy", "Urethral strictures", "Internal urethrotomy", "Foreign body removal", "Bladder biopsy techniques"] },
+      { module: "Module 9: Endourology for BPH", topics: ["TURP principles", "Bipolar TURP", "Laser prostate surgery", "HoLEP basics", "ThuLEP overview", "Patient selection", "Complication management"] },
+      { module: "Module 10: Complications & Emergency Endourology", topics: ["Ureteric injury", "Perforation", "Bleeding", "Infection & sepsis", "Retained fragments", "Stent complications", "Emergency urinary obstruction", "Post-operative care"] },
+      { module: "Module 11: Clinical Practice & Research", topics: ["Clinical decision-making", "Evidence-based urology", "Journal club", "Research methodology", "Medical ethics", "Documentation", "Case presentation", "Quality improvement"] },
+      { module: "Module 12: Advanced Endourology & Recent Advances", topics: ["Advances in laser technology", "Digital flexible ureteroscopy", "Disposable ureteroscopes", "Innovations in PCNL", "Robotic applications in Endourology", "Artificial intelligence in stone disease", "Recent AUA & EAU guideline updates", "Clinical case discussions", "Final assessment and viva"] }
+    ],
+    careerOpportunities: [
+      "Endourology and Stone Clinic Specialist",
+      "Consultant Urologist with laser stone surgery expertise",
+      "Minimally Invasive Urology Practitioner",
+      "Academic Urology Faculty",
+      "Clinical Researcher in Urolithiasis"
+    ],
+    applicationDeadline: "Rolling Admissions"
+  },
   "fellowship-in-psychiatric-medicine": {
     name: "Fellowship in Psychiatric Medicine",
     icon: "🧠",

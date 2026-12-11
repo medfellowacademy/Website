@@ -170,6 +170,7 @@ const programSlugs = [
   "fellowship-in-spine-surgery",
   "fellowship-in-trichology",
   "fellowship-in-urology",
+  "fellowship-in-endourology-laser-stone-surgery",
 ] as const;
 
 // Last time the static/program pages (not CMS-driven) had a content push.

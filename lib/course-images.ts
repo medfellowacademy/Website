@@ -62,6 +62,7 @@ export const PROGRAM_IMAGES: Record<string, string> = {
 
   // ── Surgery ──────────────────────────────────────────────────────────────
   'fellowship-in-urology':                             '/courses/urology.jpg',
+  'fellowship-in-endourology-laser-stone-surgery': '/courses/endourology.jpg',
   'fellowship-in-spine-surgery':                       '/courses/spine-surgery.jpg',
   'fellowship-in-general-surgery-1-year':              '/courses/general-surgery.jpg',
   'fellowship-in-general-surgery':                     '/courses/general-surgery.jpg',

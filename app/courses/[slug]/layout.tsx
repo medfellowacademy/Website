@@ -245,6 +245,11 @@ const slugMeta: Record<string, { title: string; description: string; keywords: s
     description: "Online Fellowship in Urology course by MedFellow. Enhance your surgical skills with flexible, expert-led online training.",
     keywords: "urology fellowship, urological surgery training, kidney stone fellowship, BPH prostate",
   },
+  "fellowship-in-endourology-laser-stone-surgery": {
+    title: "Fellowship in Endourology & Laser Stone Surgery - MedFellow Academy",
+    description: "12-month online Fellowship in Endourology & Laser Stone Surgery: URS, RIRS, PCNL, Holmium:YAG and Thulium Fiber Laser, BPH endourology and complication management.",
+    keywords: "endourology fellowship, laser stone surgery, RIRS training, PCNL fellowship, laser lithotripsy course, HoLEP, urology fellowship online",
+  },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

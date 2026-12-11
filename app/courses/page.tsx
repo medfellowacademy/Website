@@ -5,6 +5,12 @@ import ProgramsClient, { ProgramCard } from "./ProgramsClient";
 
 export const dynamic = 'force-dynamic';
 
+// Courses added in code before they exist in the CMS. Shown in the list
+// until a CMS entry with the same slug is created (that one then wins).
+const EXTRA_PROGRAMS: ProgramCard[] = [
+  { name: "Fellowship in Endourology & Laser Stone Surgery", slug: "fellowship-in-endourology-laser-stone-surgery", icon: "🔬", duration: "12 Months", eligibility: "MS / MCh / DNB (Urology)", description: "Advanced academic training in endourological techniques, laser lithotripsy and minimally invasive stone management.", highlights: ["URS, RIRS & PCNL", "Holmium:YAG & Thulium Laser", "BPH Endourology"] },
+];
+
 // Static fallback data (used if DB is empty)
 const STATIC_PROGRAMS: ProgramCard[] = [
   { name: "Fellowship in Emergency Medicine", slug: "fellowship-in-emergency-medicine", icon: "🚑", duration: "12 Months", eligibility: "MBBS", description: "Advanced training in emergency care and trauma management", highlights: ["ICU Rotations", "Trauma Management", "Toxicology"] },
@@ -39,6 +45,8 @@ export default async function ProgramsPage() {
   } catch {
     // DB unavailable — use static fallback silently
   }
+  const known = new Set(programs.map((p) => p.slug));
+  programs = [...programs, ...EXTRA_PROGRAMS.filter((p) => !known.has(p.slug))];
 
   return (
     <div className="min-h-screen">
