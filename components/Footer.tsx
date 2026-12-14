@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { FaFacebookF, FaLinkedinIn, FaInstagram } from 'react-icons/fa';
 import { Send, MessageCircle } from 'lucide-react';
 import { analytics } from '@/lib/analytics';
@@ -28,6 +29,7 @@ const DEFAULTS: FooterSettings = {
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const isDubai = usePathname()?.startsWith('/dubai') ?? false;
   const [email, setEmail]               = useState('');
   const [newsletterDone, setNewsletterDone] = useState(false);
   const [settings, setSettings]         = useState<FooterSettings>(DEFAULTS);
@@ -194,7 +196,9 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2" style={{ borderTop: '1px solid rgba(255,255,255,0.12)' }}>
           <p className="text-[0.75rem]" style={{ color: 'rgba(255,255,255,0.40)' }}>© {year} MedFellow Academy. All rights reserved.</p>
-          <p className="text-[0.75rem]" style={{ color: 'rgba(255,255,255,0.25)' }}>Designed for India&apos;s specialist doctors</p>
+          <p className="text-[0.75rem]" style={{ color: 'rgba(255,255,255,0.25)' }}>
+            {isDubai ? 'Online fellowships for doctors in Dubai and the UAE' : "Designed for India's specialist doctors"}
+          </p>
         </div>
       </div>
     </footer>

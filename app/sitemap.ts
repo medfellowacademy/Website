@@ -1,3 +1,4 @@
+import { DUBAI_HUB_PATH, DUBAI_LAST_UPDATED, dubaiCourseSlugs } from "@/lib/dubai-courses";
 import type { MetadataRoute } from "next";
 import { getBlogPosts } from "@/lib/cms";
 
@@ -186,11 +187,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticUrls = [
     ...staticRoutes.map((route) => `${SITE_URL}${route}`),
     ...programSlugs.map((slug) => `${SITE_URL}/courses/${slug}`),
-    `${SITE_URL}/dubai/programs`,
-    ...countryProgramSlugs.map((slug) => `${SITE_URL}/dubai/programs/${slug}`),
     `${SITE_URL}/saudi-arabia/programs`,
     ...countryProgramSlugs.map((slug) => `${SITE_URL}/saudi-arabia/programs/${slug}`),
   ];
+
+  const dubaiEntries = [DUBAI_HUB_PATH, ...dubaiCourseSlugs.map((slug) => `/dubai/programs/${slug}`)].map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: new Date(DUBAI_LAST_UPDATED.iso),
+  }));
 
   const staticEntries = [...new Set(staticUrls)].map((url) => ({
     url,
@@ -211,5 +215,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(post.updated_at || post.published_at || post.created_at),
     }));
 
-  return [...staticEntries, ...cmsEntries];
+  return [...staticEntries, ...dubaiEntries, ...cmsEntries];
 }

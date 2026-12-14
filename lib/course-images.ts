@@ -73,6 +73,7 @@ export const PROGRAM_IMAGES: Record<string, string> = {
   'fellowship-in-oral-implantology-laser-dentistry':   '/courses/oral-implantology.jpg',
   'fellowship-in-oral-implantology':                   '/courses/oral-implantology.jpg',
   'fellowship-in-orthopedics':                         '/courses/orthopedics.jpg',
+  'fellowship-in-orthopaedics':                        '/courses/orthopedics.jpg',
   'fellowship-in-arthroscopy':                         '/courses/arthroscopy.jpg',
   'fellowship-in-arthroscopy-sports-medicine':         '/courses/arthroscopy.jpg',
   'fellowship-in-arthroscopy-and-sports-medicine':     '/courses/arthroscopy.jpg',

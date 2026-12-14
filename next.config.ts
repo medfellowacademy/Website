@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Dubai hub moved to /dubai/courses; its course pages stay under /dubai/programs.
+      { source: '/dubai/programs', destination: '/dubai/courses', statusCode: 301 },
+      { source: '/dubai/courses/:slug', destination: '/dubai/programs/:slug', statusCode: 301 },
       { source: '/programs', destination: '/courses', permanent: true },
       { source: '/programs/:slug*', destination: '/courses/:slug*', permanent: true },
       { source: '/courses/fellowship-in-cardiology', destination: '/courses', permanent: true },
