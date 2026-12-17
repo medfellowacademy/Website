@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { leadFetch } from '@/lib/meta-pixel';
 import { CheckCircle, Loader2 } from 'lucide-react';
 
 const COURSES = [
@@ -52,7 +53,7 @@ export default function WhyMedFellow({ heading, subtitle, whyPoints }: WhyMedFel
     if (!form.name || !form.email || !form.phone || !form.course) return;
     setStatus('loading');
     try {
-      const res = await fetch('/api/contact', {
+      const res = await leadFetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
