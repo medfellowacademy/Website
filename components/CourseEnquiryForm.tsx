@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { leadFetch } from '@/lib/meta-pixel';
 import { Send, CheckCircle } from 'lucide-react';
 
 export default function CourseEnquiryForm({ courseName }: { courseName?: string }) {
@@ -17,7 +18,7 @@ export default function CourseEnquiryForm({ courseName }: { courseName?: string 
     setSubmitting(true);
     setError('');
     try {
-      const res = await fetch('/api/contact', {
+      const res = await leadFetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

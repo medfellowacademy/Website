@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import ApplicationFormSheet from "@/components/ApplicationFormSheet";
 
+import { leadFetch } from '@/lib/meta-pixel';
 import { PROGRAMS, PRACTICE_TYPES, STEPS, DECLARATIONS, TERMS_SECTIONS, DOC_SLOTS, MODES } from "@/lib/application-form";
 
 // Documents upload directly from the browser to Supabase Storage (bypassing
@@ -66,7 +67,7 @@ export default function ApplyPage() {
       const nameParts = formData.fullName.trim().split(' ');
       const first_name = nameParts[0] || '';
       const last_name = nameParts.slice(1).join(' ') || '';
-      const res = await fetch('/api/applications', {
+      const res = await leadFetch('/api/applications', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

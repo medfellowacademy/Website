@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { leadFetch } from '@/lib/meta-pixel';
 import Image from 'next/image';
 
 export default function ReproductiveMedicinePage() {
@@ -27,7 +28,7 @@ export default function ReproductiveMedicinePage() {
     setSubmitting(true);
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await leadFetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { leadFetch } from '@/lib/meta-pixel';
 import Image from 'next/image';
 
 const PROGRAMS = [
@@ -69,7 +70,7 @@ export default function PediatricSubspecialtyFellowshipPage() {
     setSubmitting(true);
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await leadFetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

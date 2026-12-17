@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { X, Send, CheckCircle2, MessageSquarePlus } from 'lucide-react';
+import { leadFetch } from '@/lib/meta-pixel';
 import { isBareLandingPage } from '@/lib/bare-landing-pages';
 
 const COURSES = [
@@ -66,7 +67,7 @@ export default function EnquiryModal() {
     setSubmitting(true);
     setError('');
     try {
-      const res = await fetch('/api/contact', {
+      const res = await leadFetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

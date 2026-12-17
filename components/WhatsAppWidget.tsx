@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { isBareLandingPage } from "@/lib/bare-landing-pages";
+import { trackPixel } from "@/lib/meta-pixel";
 
 export default function WhatsAppWidget() {
   const pathname = usePathname();
@@ -43,6 +44,7 @@ export default function WhatsAppWidget() {
 
   const handleMessageClick = (message: string) => {
     const encodedMessage = encodeURIComponent(message);
+    trackPixel('Contact');
     window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
     setIsOpen(false);
   };

@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { ChevronDown, Send, CheckCircle } from 'lucide-react';
+import { leadFetch } from '@/lib/meta-pixel';
 import { analytics } from '@/lib/analytics';
 
 interface FaqItem { q: string; a: string; }
@@ -34,7 +35,7 @@ export default function FAQ({ faqs }: { faqs?: FaqItem[] }) {
     setSubmitting(true);
     setError('');
     try {
-      const res = await fetch('/api/contact', {
+      const res = await leadFetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...form, subject: 'FAQ Enquiry' }),

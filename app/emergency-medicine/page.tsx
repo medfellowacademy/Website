@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { leadFetch } from '@/lib/meta-pixel';
 import WhatsAppWidget from '@/components/WhatsAppWidget';
 
 const CheckIcon = () => (
@@ -39,7 +40,7 @@ export default function EmergencyMedicinePage() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const response = await fetch('/api/contact', {
+      const response = await leadFetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

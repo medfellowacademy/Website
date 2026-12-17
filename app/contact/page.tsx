@@ -2,6 +2,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useState } from "react";
+import { leadFetch } from '@/lib/meta-pixel';
 import { Send, CheckCircle2, MapPin, Phone, Mail, Clock, MessageCircle, ArrowRight } from "lucide-react";
 
 const PROGRAMS = [
@@ -53,7 +54,7 @@ export default function ContactPage() {
     setSubmitting(true);
     setError('');
     try {
-      const res = await fetch('/api/contact', {
+      const res = await leadFetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

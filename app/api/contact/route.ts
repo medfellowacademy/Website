@@ -1,6 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { cmsClient } from '@/lib/cms';
 import { pushLeadToCrm } from '@/lib/crm';
+import { prepareMetaLead } from '@/lib/meta-capi';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,6 +24,8 @@ export async function POST(request: NextRequest) {
       console.error('Supabase error:', error);
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
+
+    after(prepareMetaLead(request, { name, email, phone }));
 
     if (phone) {
       await pushLeadToCrm({
