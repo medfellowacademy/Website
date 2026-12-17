@@ -1,4 +1,5 @@
 import { DUBAI_HUB_PATH, DUBAI_LAST_UPDATED, dubaiCourseSlugs } from "@/lib/dubai-courses";
+import { dubaiGuides } from "@/lib/dubai-guides";
 import type { MetadataRoute } from "next";
 import { getBlogPosts } from "@/lib/cms";
 
@@ -191,7 +192,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...countryProgramSlugs.map((slug) => `${SITE_URL}/saudi-arabia/programs/${slug}`),
   ];
 
-  const dubaiEntries = [DUBAI_HUB_PATH, ...dubaiCourseSlugs.map((slug) => `/dubai/programs/${slug}`)].map((path) => ({
+  const dubaiEntries = [
+    DUBAI_HUB_PATH,
+    ...dubaiCourseSlugs.map((slug) => `/dubai/courses/${slug}`),
+    ...dubaiGuides.map((guide) => guide.path),
+  ].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date(DUBAI_LAST_UPDATED.iso),
   }));

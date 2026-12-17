@@ -38,7 +38,7 @@ const graph = [
   {
     '@type': 'ItemList', '@id': `${PAGE_URL}#courses`,
     itemListElement: dubaiCourses.map((c, i) => ({
-      '@type': 'ListItem', position: i + 1, url: `${DUBAI_SITE}/dubai/programs/${c.slug}`, name: c.name,
+      '@type': 'ListItem', position: i + 1, url: `${DUBAI_SITE}/dubai/courses/${c.slug}`, name: c.name,
     })),
   },
   {

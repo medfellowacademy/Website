@@ -21,7 +21,7 @@ export function generateStaticParams() {
   return dubaiCourseSlugs.map((slug) => ({ slug }));
 }
 
-const courseUrl = (course: DubaiCourse) => `${DUBAI_SITE}/dubai/programs/${course.slug}`;
+const courseUrl = (course: DubaiCourse) => `${DUBAI_SITE}/dubai/courses/${course.slug}`;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const course = getDubaiCourse((await params).slug);
@@ -69,7 +69,7 @@ function courseGraph(course: DubaiCourse) {
     breadcrumbSchema([
       { name: 'Home', path: '/' },
       { name: 'Dubai Fellowship Courses', path: DUBAI_HUB_PATH },
-      { name: course.crumb, path: `/dubai/programs/${course.slug}` },
+      { name: course.crumb, path: `/dubai/courses/${course.slug}` },
     ]),
   ];
 }

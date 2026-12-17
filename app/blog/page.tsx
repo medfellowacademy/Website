@@ -27,6 +27,51 @@ export const metadata: Metadata = {
 
 const staticPosts = [
   {
+    slug: "gestational-diabetes-management-guide-uae",
+    title: "Gestational Diabetes in the UAE: A Practical Management Guide for Doctors",
+    excerpt: "How UAE doctors screen, diagnose and manage gestational diabetes: OGTT criteria, glucose targets, treatment steps, delivery timing and postnatal follow-up.",
+    category: "Clinical Skills",
+    readTime: "6 min read",
+    date: "17 Dec 2026",
+    image: "/courses/high-risk-pregnancy.jpg"
+  },
+  {
+    slug: "preeclampsia-management-protocol-dubai",
+    title: "Preeclampsia Management in Dubai: A Step-by-Step Protocol for Doctors",
+    excerpt: "Preeclampsia management for doctors in Dubai: diagnosis, aspirin prevention, blood pressure control, magnesium sulphate, delivery timing and postnatal care.",
+    category: "Clinical Skills",
+    readTime: "5 min read",
+    date: "17 Dec 2026",
+    image: "/courses/high-risk-pregnancy.jpg"
+  },
+  {
+    slug: "dha-licence-requirements-obstetrician-gynaecologist",
+    title: "DHA Licence Requirements for Obstetricians and Gynaecologists: A Clear Guide",
+    excerpt: "How OBG doctors get a DHA licence in Dubai: PQR titles, Sheryan steps, DataFlow, the assessment, documents and where a high-risk pregnancy fellowship fits.",
+    category: "Career Planning",
+    readTime: "5 min read",
+    date: "17 Dec 2026",
+    image: "/courses/high-risk-pregnancy.jpg"
+  },
+  {
+    slug: "obstetrician-gynaecologist-jobs-dubai",
+    title: "Obstetrician and Gynaecologist Jobs in Dubai: Skills That Get You Hired",
+    excerpt: "What Dubai hospitals look for when hiring obstetricians and gynaecologists: licence titles, skills, high-risk pregnancy experience and how to stand out.",
+    category: "Career Planning",
+    readTime: "5 min read",
+    date: "17 Dec 2026",
+    image: "/courses/high-risk-pregnancy.jpg"
+  },
+  {
+    slug: "ivf-pregnancy-high-risk-management-dubai",
+    title: "Managing IVF Pregnancies as High-Risk Pregnancies: A Guide for Dubai Doctors",
+    excerpt: "Why IVF pregnancies carry extra risk and how Dubai OBG doctors can plan antenatal care: twins, preeclampsia, placental problems, scans and delivery.",
+    category: "Clinical Skills",
+    readTime: "5 min read",
+    date: "17 Dec 2026",
+    image: "/courses/high-risk-pregnancy.jpg"
+  },
+  {
     slug: "cosmetic-gynecology-procedures-every-gynecologist-should-learn",
     title: "Cosmetic Gynecology Procedures Every Gynecologist Should Learn in 2026",
     excerpt: "A clinical guide to vaginal rejuvenation training, energy-based procedures, and aesthetic gynecology techniques.",

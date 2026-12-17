@@ -161,7 +161,7 @@ export function Steps({ steps }: { steps: TitledText[] }) {
 }
 
 /** Native <details>, so every answer is in the HTML without JavaScript. */
-export function FaqList({ items }: { items: TitledText[] }) {
+export function FaqList({ items, renderText }: { items: TitledText[]; renderText?: (text: string) => ReactNode }) {
   return (
     <div className="border border-[#E5E7EB] rounded-lg bg-white divide-y divide-[#E5E7EB]">
       {items.map((item, i) => (
@@ -170,7 +170,7 @@ export function FaqList({ items }: { items: TitledText[] }) {
             <h3 className="text-[0.9375rem] font-semibold text-[#111827]">{item.title}</h3>
             <ChevronDown className="w-4 h-4 shrink-0 text-[#15401E] transition-transform group-open:rotate-180" aria-hidden />
           </summary>
-          <p className="px-5 pb-5 text-[0.9375rem] leading-relaxed text-[#4B5563]">{item.text}</p>
+          <p className="px-5 pb-5 text-[0.9375rem] leading-relaxed text-[#4B5563]">{renderText ? renderText(item.text) : item.text}</p>
         </details>
       ))}
     </div>

@@ -1,7 +1,7 @@
 import data from './dubai-courses-data.json';
 
 // Copy for the Dubai hub (/dubai/courses) and its 15 course pages
-// (/dubai/programs/[slug]), taken from the Dubai Course Cluster SEO briefs.
+// (/dubai/courses/[slug]), taken from the Dubai Course Cluster SEO briefs.
 
 export interface TitledText { title: string; text: string }
 export interface TitledList { title: string; items: string[] }
