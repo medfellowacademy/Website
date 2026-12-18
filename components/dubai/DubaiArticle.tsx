@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 import { Breadcrumbs, CheckList, FaqList, JsonLd, LinkCards } from '@/components/dubai/DubaiSections';
 import { breadcrumbSchema, DUBAI_HUB_PATH, DUBAI_SITE, faqSchema } from '@/lib/dubai-courses';
 import {
-  dubaiGuides, getDubaiGuide, GUIDES_UPDATED, HRP_COURSE_PATH, HRP_IMAGE, plainText, type Block, type Cta,
+  dubaiGuides, getDubaiGuide, plainText, type Block, type Cta,
 } from '@/lib/dubai-guides';
 
 const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
@@ -129,6 +129,7 @@ function BlockView({ block }: { block: Block }) {
 
 export default function DubaiArticle({ path }: { path: string }) {
   const g = getDubaiGuide(path);
+  const { cluster } = g;
   const url = `${DUBAI_SITE}${g.path}`;
   const faq = g.blocks.find((b) => b.t === 'faq');
   const crumbs = g.kind === 'blog'
@@ -143,12 +144,12 @@ export default function DubaiArticle({ path }: { path: string }) {
       description: g.description,
       url,
       mainEntityOfPage: url,
-      image: `${DUBAI_SITE}${HRP_IMAGE}`,
+      image: `${DUBAI_SITE}${cluster.image}`,
       inLanguage: 'en',
-      datePublished: GUIDES_UPDATED.iso,
-      dateModified: GUIDES_UPDATED.iso,
+      datePublished: cluster.updated.iso,
+      dateModified: cluster.updated.iso,
       keywords: g.keywords.join(', '),
-      about: { '@type': 'Course', name: 'Fellowship in High-Risk Pregnancy', url: `${DUBAI_SITE}${HRP_COURSE_PATH}` },
+      about: { '@type': 'Course', name: cluster.courseName, url: `${DUBAI_SITE}${cluster.coursePath}` },
       author: { '@type': 'Organization', name: 'MedFellow Academy', url: DUBAI_SITE },
       publisher: {
         '@type': 'Organization', name: 'MedFellow Academy', url: DUBAI_SITE,
@@ -178,7 +179,7 @@ export default function DubaiArticle({ path }: { path: string }) {
                 ))}
                 <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] mt-5" style={{ color: 'rgba(255,255,255,0.7)' }}>
                   <span>By MedFellow Academy</span>
-                  <span>Last updated: <time dateTime={GUIDES_UPDATED.iso}>{GUIDES_UPDATED.label}</time></span>
+                  <span>Last updated: <time dateTime={cluster.updated.iso}>{cluster.updated.label}</time></span>
                   <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" aria-hidden />{g.readMinutes} min read</span>
                 </p>
               </div>
@@ -213,21 +214,21 @@ export default function DubaiArticle({ path }: { path: string }) {
             <aside className="space-y-6 self-start">
               <div className="card overflow-hidden">
                 <div className="relative aspect-[16/9]">
-                  <Image src={HRP_IMAGE} alt="Online fellowship in high-risk pregnancy for doctors in Dubai" fill sizes="300px" className="object-cover" />
+                  <Image src={cluster.image} alt={`Online ${cluster.courseName} for doctors in Dubai`} fill sizes="300px" className="object-cover" />
                 </div>
                 <div className="p-5">
-                  <p className="text-base font-semibold text-[#111827] mb-1">Fellowship in High-Risk Pregnancy</p>
+                  <p className="text-base font-semibold text-[#111827] mb-1">{cluster.courseName}</p>
                   <p className="text-[0.875rem] text-[#4B5563] mb-4">12 months, part-time, online or hybrid. Built for OBG doctors working in Dubai and the UAE.</p>
                   <div className="flex flex-col gap-2">
                     <Link href="/apply" className="btn-primary justify-center">Apply Now</Link>
-                    <Link href={HRP_COURSE_PATH} className="btn-outline justify-center">View the Course</Link>
+                    <Link href={cluster.coursePath} className="btn-outline justify-center">View the Course</Link>
                   </div>
                 </div>
               </div>
-              <nav aria-label="High-risk pregnancy guides" className="card p-5">
-                <p className="text-[0.75rem] font-semibold uppercase tracking-wider text-[#15401E] mb-3">High-Risk Pregnancy Guides</p>
+              <nav aria-label={cluster.navTitle} className="card p-5">
+                <p className="text-[0.75rem] font-semibold uppercase tracking-wider text-[#15401E] mb-3">{cluster.navTitle}</p>
                 <ul className="space-y-2.5">
-                  {dubaiGuides.map((other) => (
+                  {dubaiGuides.filter((other) => other.cluster === cluster).map((other) => (
                     <li key={other.path}>
                       {other.path === g.path
                         ? <span aria-current="page" className="text-[0.875rem] font-semibold text-[#111827]">{other.shortTitle}</span>

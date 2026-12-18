@@ -195,10 +195,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const dubaiEntries = [
     DUBAI_HUB_PATH,
     ...dubaiCourseSlugs.map((slug) => `/dubai/courses/${slug}`),
-    ...dubaiGuides.map((guide) => guide.path),
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date(DUBAI_LAST_UPDATED.iso),
+  }));
+
+  const guideEntries = dubaiGuides.map((guide) => ({
+    url: `${SITE_URL}${guide.path}`,
+    lastModified: new Date(guide.cluster.updated.iso),
   }));
 
   const staticEntries = [...new Set(staticUrls)].map((url) => ({
@@ -220,5 +224,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(post.updated_at || post.published_at || post.created_at),
     }));
 
-  return [...staticEntries, ...dubaiEntries, ...cmsEntries];
+  return [...staticEntries, ...dubaiEntries, ...guideEntries, ...cmsEntries];
 }

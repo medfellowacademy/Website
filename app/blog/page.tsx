@@ -27,6 +27,51 @@ export const metadata: Metadata = {
 
 const staticPosts = [
   {
+    slug: "first-trimester-screening-nt-scan-guide-uae",
+    title: "NT Scan and First Trimester Screening: A Practical Guide for UAE Doctors",
+    excerpt: "How to measure nuchal translucency correctly, interpret the combined test and counsel parents, written for OBG doctors and sonologists in the UAE.",
+    category: "Clinical Skills",
+    readTime: "4 min read",
+    date: "18 Dec 2026",
+    image: "/courses/fellowship-in-fetal-medicine.jpg"
+  },
+  {
+    slug: "fetal-growth-restriction-doppler-guide",
+    title: "Fetal Growth Restriction: Diagnosis, Doppler and Delivery Planning",
+    excerpt: "How to define early and late fetal growth restriction, read umbilical, MCA and ductus venosus Doppler, and plan monitoring and delivery.",
+    category: "Clinical Skills",
+    readTime: "3 min read",
+    date: "18 Dec 2026",
+    image: "/courses/fellowship-in-fetal-medicine.jpg"
+  },
+  {
+    slug: "nipt-uae-guide-for-doctors",
+    title: "NIPT in the UAE: What Doctors Should Tell Their Patients",
+    excerpt: "How NIPT works, what it can and cannot detect, failed results, and how UAE doctors should counsel women before and after cell-free DNA screening.",
+    category: "Clinical Skills",
+    readTime: "3 min read",
+    date: "18 Dec 2026",
+    image: "/courses/fellowship-in-fetal-medicine.jpg"
+  },
+  {
+    slug: "anomaly-scan-checklist-20-week",
+    title: "The 20 Week Anomaly Scan: A Step-by-Step Checklist for Doctors",
+    excerpt: "A step-by-step 20 week anomaly scan checklist covering head, face, heart, abdomen, spine, limbs, placenta and liquor, for doctors and sonologists.",
+    category: "Clinical Skills",
+    readTime: "3 min read",
+    date: "18 Dec 2026",
+    image: "/courses/fellowship-in-fetal-medicine.jpg"
+  },
+  {
+    slug: "fetal-medicine-jobs-dubai",
+    title: "Fetal Medicine Jobs in Dubai: Where the Roles Are and How to Get One",
+    excerpt: "Where fetal medicine doctors work in Dubai, the skills employers ask for and how to build a strong profile for fetal medicine and obstetric scanning roles.",
+    category: "Career Planning",
+    readTime: "3 min read",
+    date: "18 Dec 2026",
+    image: "/courses/fellowship-in-fetal-medicine.jpg"
+  },
+  {
     slug: "gestational-diabetes-management-guide-uae",
     title: "Gestational Diabetes in the UAE: A Practical Management Guide for Doctors",
     excerpt: "How UAE doctors screen, diagnose and manage gestational diabetes: OGTT criteria, glucose targets, treatment steps, delivery timing and postnatal follow-up.",

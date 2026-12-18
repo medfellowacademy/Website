@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import data from './dubai-guides-data.json';
+import hrpData from './dubai-guides-data.json';
+import fetalData from './dubai-fetal-guides-data.json';
 import { DUBAI_SITE } from './dubai-courses';
 
-// High-risk pregnancy topic cluster for Dubai: 2 guides under /dubai/ and 5 blog posts,
-// taken from the "HRP" SEO briefs. Text may hold [label](/path) links.
+// Dubai topic clusters, one per course: 2 guides under /dubai/ and 5 blog posts each,
+// taken from the SEO briefs. Text may hold [label](/path) links.
 
 export interface Cta { eyebrow: string; h: string; text: string; buttons: { label: string; href: string }[] }
 
@@ -18,7 +19,18 @@ export type Block =
   | { t: 'faq'; items: { title: string; text: string }[] }
   | { t: 'cards'; items: { title: string; text: string; href: string }[] };
 
+export interface GuideCluster {
+  courseName: string;
+  coursePath: string;
+  image: string;
+  /** Heading above the list of the cluster's pages. */
+  navTitle: string;
+  /** Shown as "Last updated" and used as the publish date. Change it when the copy changes. */
+  updated: { iso: string; label: string };
+}
+
 export interface DubaiGuide {
+  cluster: GuideCluster;
   slug: string;
   path: string;
   kind: 'guide' | 'blog';
@@ -36,11 +48,29 @@ export interface DubaiGuide {
   readMinutes: number;
 }
 
-export const dubaiGuides = data.pages as DubaiGuide[];
-export const HRP_COURSE_PATH = '/dubai/courses/fellowship-in-high-risk-pregnancy';
-export const HRP_IMAGE = '/courses/high-risk-pregnancy.jpg';
-/** Shown as "Last updated" and used as the publish date. Change it when the copy changes. */
-export const GUIDES_UPDATED = { iso: '2026-12-17', label: '17 December 2026', short: '17 Dec 2026' };
+const highRiskPregnancy: GuideCluster = {
+  courseName: 'Fellowship in High-Risk Pregnancy',
+  coursePath: '/dubai/courses/fellowship-in-high-risk-pregnancy',
+  image: '/courses/high-risk-pregnancy.jpg',
+  navTitle: 'High-Risk Pregnancy Guides',
+  updated: { iso: '2026-12-17', label: '17 December 2026' },
+};
+
+const fetalMedicine: GuideCluster = {
+  courseName: 'Fellowship in Fetal Medicine',
+  coursePath: '/dubai/courses/fellowship-in-fetal-medicine',
+  image: '/courses/fellowship-in-fetal-medicine.jpg',
+  navTitle: 'Fetal Medicine Guides',
+  updated: { iso: '2026-12-18', label: '18 December 2026' },
+};
+
+const withCluster = (pages: unknown, cluster: GuideCluster) =>
+  (pages as Omit<DubaiGuide, 'cluster'>[]).map((page): DubaiGuide => ({ ...page, cluster }));
+
+export const dubaiGuides: DubaiGuide[] = [
+  ...withCluster(hrpData.pages, highRiskPregnancy),
+  ...withCluster(fetalData.pages, fetalMedicine),
+];
 
 export function getDubaiGuide(path: string): DubaiGuide {
   const guide = dubaiGuides.find((g) => g.path === path);
@@ -55,6 +85,8 @@ export function guideMetadata(path: string): Metadata {
   const g = getDubaiGuide(path);
   const url = `${DUBAI_SITE}${g.path}`;
   const ogTitle = g.title.replace(/ \| MedFellow$/, '');
+  const image = g.cluster.image;
+  const updated = g.cluster.updated.iso;
   return {
     title: { absolute: g.title },
     description: g.description,
@@ -62,9 +94,9 @@ export function guideMetadata(path: string): Metadata {
     alternates: { canonical: url, languages: { 'en-AE': url } },
     openGraph: {
       type: 'article', locale: 'en_AE', url, siteName: 'MedFellow Academy', title: ogTitle, description: g.description,
-      publishedTime: GUIDES_UPDATED.iso, modifiedTime: GUIDES_UPDATED.iso,
-      images: [{ url: HRP_IMAGE, alt: g.keyword }],
+      publishedTime: updated, modifiedTime: updated,
+      images: [{ url: image, alt: g.keyword }],
     },
-    twitter: { card: 'summary_large_image', title: ogTitle, description: g.description, images: [HRP_IMAGE] },
+    twitter: { card: 'summary_large_image', title: ogTitle, description: g.description, images: [image] },
   };
 }
