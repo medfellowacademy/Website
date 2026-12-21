@@ -4,7 +4,7 @@ export type ApplicationFormData = {
   fullName: string; dob: string; gender: string; phone: string; email: string;
   qualification: string; regNumber: string; stateCouncil: string; yearOfReg: string;
   practiceType: string; experience: string; hospitalName: string; clinicName: string; city: string;
-  program: string; modePreference: string; reason: string;
+  program: string; modePreference: string; trainingDate?: string; reason: string;
 };
 
 type Props = {
@@ -100,6 +100,7 @@ export default function ApplicationFormSheet({ data, documents, submittedAt }: P
       <Section n={3} title="Course Selection">
         <Field label="Fellowship program applied for *" value={programLabel} full />
         <Choice label="Mode preference *" options={MODES} selected={data?.modePreference} />
+        <Field label="Tentative training date (Online + Clinical Training or Offline Only)" value={data?.trainingDate ? formatDate(data.trainingDate) : undefined} full />
         <Field label="Reason for joining *" value={data?.reason} lines={4} full />
       </Section>
 

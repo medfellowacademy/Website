@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CheckCircle, Phone, XCircle, Clock, ChevronDown, ChevronUp, Search, Download, FileText } from 'lucide-react';
 import ApplicationFormSheet, { type ApplicationFormData } from '@/components/ApplicationFormSheet';
+import { MODES, trainingDateFromMessage } from '@/lib/application-form';
 
 interface Application {
   id: string;
@@ -26,6 +27,7 @@ interface Application {
   clinic_name: string | null;
   city: string | null;
   mode_preference: string | null;
+  message: string | null;
   reason: string | null;
   documents: string[] | null;
 }
@@ -231,7 +233,8 @@ export default function ApplicationsPage() {
                               { label: 'Hospital',             value: item.hospital_name },
                               { label: 'Clinic',               value: item.clinic_name },
                               { label: 'City',                 value: item.city },
-                              { label: 'Mode Preference',      value: item.mode_preference },
+                              { label: 'Mode Preference',      value: MODES.find(m => m.value === item.mode_preference)?.label ?? item.mode_preference },
+                              { label: 'Tentative Training Date', value: trainingDateFromMessage(item.message) },
                             ].map(({ label, value }) => value ? (
                               <div key={label}>
                                 <span className="text-gray-400 font-medium block">{label}</span>
@@ -351,7 +354,7 @@ function toFormData(a: Application): ApplicationFormData {
     qualification: a.qualification ?? '', regNumber: a.reg_number ?? '', stateCouncil: a.state_council ?? '', yearOfReg: a.year_of_reg ?? '',
     practiceType: a.practice_type ?? '', experience: a.experience ?? '', hospitalName: a.hospital_name ?? '',
     clinicName: a.clinic_name ?? '', city: a.city ?? '',
-    program: a.program_interest ?? '', modePreference: a.mode_preference ?? '', reason: a.reason ?? '',
+    program: a.program_interest ?? '', modePreference: a.mode_preference ?? '', trainingDate: trainingDateFromMessage(a.message), reason: a.reason ?? '',
   };
 }
 
@@ -368,7 +371,8 @@ function toDocuments(paths: string[] | null): Record<string, string | null> {
 }
 
 const DOC_KEY_LABELS: Record<string, string> = {
-  degree: 'Degree Certificate',
+  degree: 'MBBS Degree',
+  highestDegree: 'Highest Degree',
   registration: 'Registration Cert.',
   govtId: 'Govt ID',
   photo: 'Photograph',

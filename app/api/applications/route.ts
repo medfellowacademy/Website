@@ -2,6 +2,7 @@ import { after, NextRequest, NextResponse } from 'next/server';
 import { cmsClient } from '@/lib/cms';
 import { pushLeadToCrm } from '@/lib/crm';
 import { prepareMetaLead } from '@/lib/meta-capi';
+import { trainingDateToMessage } from '@/lib/application-form';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -21,11 +22,12 @@ export async function POST(request: NextRequest) {
         first_name = '', last_name = '', email = '', phone = '',
         program = '', qualification = '', experience = '',
         dob, gender, regNumber, stateCouncil, yearOfReg, practiceType,
-        hospitalName, clinicName, city, modePreference, reason,
+        hospitalName, clinicName, city, modePreference, trainingDate, reason,
         documents,
       } = body;
 
       const full_name = [first_name, last_name].filter(Boolean).join(' ');
+      const validDate = typeof trainingDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(trainingDate) ? trainingDate : '';
 
       if (!full_name || !email || !phone || !program || !qualification) {
         return NextResponse.json({ error: 'Required fields missing' }, { status: 400 });
@@ -54,6 +56,7 @@ export async function POST(request: NextRequest) {
           clinic_name:     clinicName    || null,
           city:            city          || null,
           mode_preference: modePreference || null,
+          message:         validDate ? trainingDateToMessage(validDate) : null,
           reason:          reason        || null,
           documents:       Array.isArray(documents) && documents.length > 0 ? documents : null,
         }])
@@ -72,7 +75,7 @@ export async function POST(request: NextRequest) {
         email,
         phone,
         course_interested: program,
-        message: `Qualification: ${qualification}${experience ? `, Experience: ${experience}` : ''}`,
+        message: `Qualification: ${qualification}${experience ? `, Experience: ${experience}` : ''}${validDate ? `, Tentative training date: ${validDate}` : ''}`,
         form_type: 'application',
       });
 

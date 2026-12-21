@@ -67,7 +67,7 @@ export const PROGRAMS = [
   { value: 'paediatric-echocardiography', label: 'Fellowship in Paediatric Echocardiography' },
   { value: 'pediatric-orthopedics', label: 'Fellowship in Pediatric Orthopedics' },
   { value: 'pediatrics Emergency', label: 'Fellowship in Pediatrics Emergency' },
-  { value: 'pediatrics', label: 'Fellowship in Pediatrics Critical Care Medicine' },
+  { value: 'pediatric-critical-care', label: 'Fellowship in Pediatrics Critical Care Medicine' },
   // Neurology
   { value: 'neurology', label: 'Fellowship in Neurology' },
   // Radiology & Imaging
@@ -177,7 +177,8 @@ export const TERMS_SECTIONS = [
 ];
 
 export const DOC_SLOTS = [
-  { key: 'degree',       label: 'MBBS / PG Degree Certificate',     accept: '.pdf,.jpg,.jpeg,.png', hint: 'PDF or Image' },
+  { key: 'degree',       label: 'MBBS Degree Certificate',          accept: '.pdf,.jpg,.jpeg,.png', hint: 'PDF or Image' },
+  { key: 'highestDegree', label: 'Highest Degree Certificate (PG / Diploma)', accept: '.pdf,.jpg,.jpeg,.png', hint: 'PDF or Image' },
   { key: 'registration', label: 'Medical Registration Certificate',  accept: '.pdf,.jpg,.jpeg,.png', hint: 'PDF or Image' },
   { key: 'govtId',       label: 'Govt ID Proof (Aadhar / Passport)', accept: '.pdf,.jpg,.jpeg,.png', hint: 'PDF or Image' },
   { key: 'cv',           label: 'CV / Resume',                       accept: '.pdf,.doc,.docx',      hint: 'PDF or Word' },
@@ -185,7 +186,16 @@ export const DOC_SLOTS = [
 ];
 
 export const MODES = [
-  { value: 'online_handson', label: 'Online + Hands-on Training', desc: 'In-depth clinical exposure with practical sessions' },
+  { value: 'online_handson', label: 'Online + Clinical Training', desc: 'In-depth clinical exposure with practical sessions' },
   { value: 'online_only', label: 'Online Only', desc: 'Flexible digital learning from anywhere' },
   { value: 'offline_only', label: 'Offline Only', desc: 'In-depth clinical exposure with practical sessions' },
 ];
+
+/** Modes with in-person training, which ask for a tentative training date. */
+export const MODES_WITH_TRAINING_DATE = ['online_handson', 'offline_only'];
+
+/** The tentative training date is kept in the applications.message column. */
+const TRAINING_DATE_PREFIX = 'Tentative training date: ';
+export const trainingDateToMessage = (date: string) => `${TRAINING_DATE_PREFIX}${date}`;
+export const trainingDateFromMessage = (message?: string | null) =>
+  message?.startsWith(TRAINING_DATE_PREFIX) ? message.slice(TRAINING_DATE_PREFIX.length).trim() : '';

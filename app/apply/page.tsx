@@ -7,7 +7,7 @@ import Link from "next/link";
 import ApplicationFormSheet from "@/components/ApplicationFormSheet";
 
 import { leadFetch } from '@/lib/meta-pixel';
-import { PROGRAMS, PRACTICE_TYPES, STEPS, DECLARATIONS, TERMS_SECTIONS, DOC_SLOTS, MODES } from "@/lib/application-form";
+import { PROGRAMS, PRACTICE_TYPES, STEPS, DECLARATIONS, TERMS_SECTIONS, DOC_SLOTS, MODES, MODES_WITH_TRAINING_DATE } from "@/lib/application-form";
 
 // Documents upload directly from the browser to Supabase Storage (bypassing
 // our own API route entirely), so this only needs to guard against
@@ -20,10 +20,10 @@ export default function ApplyPage() {
     fullName: '', dob: '', gender: '', phone: '', email: '',
     qualification: '', regNumber: '', stateCouncil: '', yearOfReg: '',
     practiceType: '', experience: '', hospitalName: '', clinicName: '', city: '',
-    program: '', modePreference: '', reason: '',
+    program: '', modePreference: '', trainingDate: '', reason: '',
   });
   const [documents, setDocuments] = useState<Record<string, File | null>>({
-    degree: null, registration: null, govtId: null, cv: null, photo: null,
+    degree: null, highestDegree: null, registration: null, govtId: null, cv: null, photo: null,
   });
   const [declarations, setDeclarations] = useState<boolean[]>(new Array(DECLARATIONS.length).fill(false));
   const [termsOpen, setTermsOpen] = useState(false);
@@ -36,7 +36,8 @@ export default function ApplyPage() {
 
   const canStep1 = !!(formData.fullName && formData.dob && formData.gender && formData.phone && formData.email);
   const canStep2 = !!(formData.qualification && formData.regNumber && formData.stateCouncil && formData.yearOfReg && formData.practiceType && formData.experience);
-  const canStep3 = !!(formData.program && formData.modePreference && formData.reason);
+  const needsTrainingDate = MODES_WITH_TRAINING_DATE.includes(formData.modePreference);
+  const canStep3 = !!(formData.program && formData.modePreference && formData.reason && (!needsTrainingDate || formData.trainingDate));
   const allDeclared = declarations.every(Boolean);
   const canAdvance = step === 1 ? canStep1 : step === 2 ? canStep2 : step === 3 ? canStep3 : false;
   const canSubmit = canStep1 && canStep2 && canStep3 && allDeclared;
@@ -88,6 +89,7 @@ export default function ApplyPage() {
           clinicName: formData.clinicName,
           city: formData.city,
           modePreference: formData.modePreference,
+          trainingDate: needsTrainingDate ? formData.trainingDate : '',
           reason: formData.reason,
           documents: documentPaths,
         }),
@@ -337,7 +339,7 @@ export default function ApplyPage() {
                         <p className="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-3">Mode Preference *</p>
                         <div className="grid sm:grid-cols-2 gap-3">
                           {MODES.map(m => (
-                            <button type="button" key={m.value} onClick={() => u('modePreference', m.value)}
+                            <button type="button" key={m.value} onClick={() => setFormData(prev => ({ ...prev, modePreference: m.value, trainingDate: MODES_WITH_TRAINING_DATE.includes(m.value) ? prev.trainingDate : '' }))}
                               className={`flex items-start gap-3 p-4 rounded-xl border text-left transition-all
                                 ${formData.modePreference === m.value
                                   ? 'border-[#15401E] bg-[#e8f2ea] shadow-sm'
@@ -349,6 +351,16 @@ export default function ApplyPage() {
                             </button>
                           ))}
                         </div>
+                        {needsTrainingDate && (
+                          <div className="mt-4 max-w-xs">
+                            <FL label="Tentative Training Date *">
+                              <input type="date" required className="field-input"
+                                min={new Date().toISOString().slice(0, 10)}
+                                value={formData.trainingDate} onChange={e => u('trainingDate', e.target.value)} />
+                            </FL>
+                            <p className="text-xs text-[#6B7280] mt-1">When you would like to start your clinical training. We will confirm the final date with you.</p>
+                          </div>
+                        )}
                       </div>
 
                       <FL label="Reason for Joining *">
